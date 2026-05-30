@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --brand-red: #e00000;
+  --brand-red-glow: rgba(224, 0, 0, 0.4);
+  --muted: #cccccc;
+  --card-bg: rgba(20, 20, 20, 0.8);
+  --card-border: rgba(224, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Circuit board background pattern */
+.circuit-bg {
+  background-color: #0a0a0a;
+  background-image:
+    linear-gradient(rgba(224, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(224, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(20, 20, 20, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(224, 0, 0, 0.15);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(224, 0, 0, 0.5);
+  box-shadow: 0 0 30px rgba(224, 0, 0, 0.15), inset 0 0 20px rgba(224, 0, 0, 0.03);
+  transform: translateY(-2px);
+}
+
+/* Red glow button */
+.btn-glow {
+  background: var(--brand-red);
+  box-shadow: 0 0 20px rgba(224, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+  background: #ff1111;
+  box-shadow: 0 0 40px rgba(224, 0, 0, 0.6);
+  transform: scale(1.02);
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(224, 0, 0, 0.5),
+    transparent
+  );
+}
+
+/* Arabic text */
+.arabic-text {
+  font-family: "Noto Sans Arabic", system-ui, sans-serif;
+  direction: rtl;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #e00000;
+  border-radius: 3px;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid #e00000;
+  outline-offset: 2px;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
